@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/tw-animate-css?color=red&logo=npm)](https://www.npmjs.com/package/tw-animate-css)
 [![npm downloads](https://img.shields.io/npm/dt/tw-animate-css?color=red&logo=npm)](https://www.npmjs.com/package/tw-animate-css)
-[![MIT license](https://img.shields.io/github/license/Wombosvideo/tw-animate-css)]()
+[![MIT license](https://img.shields.io/github/license/Wombosvideo/tw-animate-css)](<>)
 [![GitHub stars](https://img.shields.io/github/stars/Wombosvideo/tw-animate-css?color=blue)](https://github.com/Wombosvideo/tw-animate-css)
 
 A collection of Tailwind CSS v4.0 utilities for creating beautiful animations. Includes ready-to-use animations `animate-accordion-down`, `animate-accordion-up`, `animate-collapsible-down`, `animate-collapsible-up` and `animate-caret-blink`, as well as a set of utilities for creating your own animations.
@@ -55,10 +55,10 @@ This package is a replacement for [`tailwindcss-animate`][Original_Plugin_GitHub
    <div class="animate-out slide-out-to-top slide-out-to-left">...</div>
 
    <!-- Control animation duration -->
-   <div class="... duration-300">...</div>
+   <div class="duration-300 ...">...</div>
 
    <!-- Control animation delay -->
-   <div class="... delay-150">...</div>
+   <div class="delay-150 ...">...</div>
 
    <!-- And so much more! -->
    ```
@@ -86,10 +86,10 @@ This package is a replacement for [`tailwindcss-animate`][Original_Plugin_GitHub
    <div class="animate-out slide-out-to-top slide-out-to-left">...</div>
 
    <!-- Control animation duration -->
-   <div class="... duration-300">...</div>
+   <div class="duration-300 ...">...</div>
 
    <!-- Control animation delay -->
-   <div class="... delay-150">...</div>
+   <div class="delay-150 ...">...</div>
 
    <!-- And so much more! -->
    ```
@@ -125,17 +125,19 @@ To keep the README concise, I'll define a few variables:
 
 To customize the animation parameters, use the following classes:
 
-| Class                             | Description                                                                                                                                              |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`duration-*`][Docs_Duration]     | Sets [`animation-duration`][MDN_Duration]. Uses `--tw-duration`, see [Tailwind CSS docs][TailwindCSS_Duration]. Defaults to `duration-150`.              |
-| [`ease-*`][Docs_Ease]             | Sets [`animation-timing-function`][MDN_Ease]. Uses `--tw-ease`, see [Tailwind CSS docs][TailwindCSS_Easing]. Defaults to `ease-[ease]`.                  |
-| [`delay-*`][Docs_Delay]           | Sets [`animation-delay`][MDN_Delay]. Possible values: Any `<number>`, `initial`, or any other `[<value>]`.                                               |
-| [`repeat-*`][Docs_Repeat]         | Sets [`animation-iteration-count`][MDN_Repeat]. Possible values: Any `<number>`, `infinite`, `initial` or any other `[<value>]`.                         |
-| [`direction-*`][Docs_Direction]   | Sets [`animation-direction`][MDN_Direction]. Possible values: `normal`, `reverse`, `alternate`, `alternate-reverse`, `initial` or any other `[<value>]`. |
-| [`fill-mode-*`][Docs_Fill_Mode]   | Sets [`animation-fill-mode`][MDN_Fill_Mode]. Possible values: `none`, `forwards`, `backwards`, `both`, `initial` or any other `[<value>]`.               |
-| [`running`][Docs_Running]         | Sets [`animation-play-state`][MDN_Play_State] to `running`.                                                                                              |
-| [`paused`][Docs_Paused]           | Sets [`animation-play-state`][MDN_Play_State] to `paused`.                                                                                               |
-| [`play-state-*`][Docs_Play_State] | Sets [`animation-play-state`][MDN_Play_State]. Possible values: `initial` or any other `[<value>]`.                                                      |
+| Class                             | Description                                                                                                                                                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`duration-*`][Docs_Duration]     | Sets [`animation-duration`][MDN_Duration]. Uses `--tw-duration`, see [Tailwind CSS docs][TailwindCSS_Duration]. Defaults to `duration-150`.                                                                                   |
+| [`ease-*`][Docs_Ease]             | Sets [`animation-timing-function`][MDN_Ease]. Uses `--tw-ease`, see [Tailwind CSS docs][TailwindCSS_Easing]. Defaults to `ease-[ease]`.                                                                                       |
+| [`delay-*`][Docs_Delay]           | Sets [`animation-delay`][MDN_Delay]. Possible values: Any `<number>`, `initial`, or any other `[<value>]`.                                                                                                                    |
+| [`repeat-*`][Docs_Repeat]         | Sets [`animation-iteration-count`][MDN_Repeat]. Possible values: Any `<number>`, `infinite`, `initial` or any other `[<value>]`.                                                                                              |
+| [`direction-*`][Docs_Direction]   | Sets [`animation-direction`][MDN_Direction]. Possible values: `normal`, `reverse`, `alternate`, `alternate-reverse`, `initial` or any other `[<value>]`.                                                                      |
+| [`fill-mode-*`][Docs_Fill_Mode]   | Sets [`animation-fill-mode`][MDN_Fill_Mode]. Possible values: `none`, `forwards`, `backwards`, `both`, `initial` or any other `[<value>]`.                                                                                    |
+| [`running`][Docs_Running]         | Sets [`animation-play-state`][MDN_Play_State] to `running`.                                                                                                                                                                   |
+| [`paused`][Docs_Paused]           | Sets [`animation-play-state`][MDN_Play_State] to `paused`.                                                                                                                                                                    |
+| [`play-state-*`][Docs_Play_State] | Sets [`animation-play-state`][MDN_Play_State]. Possible values: `initial` or any other `[<value>]`.                                                                                                                           |
+| [`timeline-*`][Docs_Scroll]       | Sets [`animation-timeline`][MDN_Timeline], to drive the animation by scroll. Possible values: `scroll`, `view` (each with `-x`, `-y`, `-block` or `-inline`), `none`, `auto`, `(<custom-property>)` or any other `[<value>]`. |
+| [`range-*`][Docs_Scroll]          | Sets [`animation-range`][MDN_Range]. Possible values: `cover`, `contain`, `entry`, `exit`, `entry-crossing`, `exit-crossing`, `(<custom-property>)` or any other `[<value>]`; `range-start-*` and `range-end-*` set one edge. |
 
 #### Transform Classes
 
@@ -222,6 +224,7 @@ By the way, if you don't use some of the above animations, they will not be incl
 [Docs_Running]: ./docs/parameters/animation-play-state.md#running
 [Docs_Paused]: ./docs/parameters/animation-play-state.md#paused
 [Docs_Play_State]: ./docs/parameters/animation-play-state.md#play-state-
+[Docs_Scroll]: ./docs/parameters/scroll-driven.md
 [Docs_Blur]: ./docs/transforms/blur.md
 [Docs_Fade]: ./docs/transforms/opacity.md
 [Docs_Zoom]: ./docs/transforms/scale.md
@@ -239,5 +242,7 @@ By the way, if you don't use some of the above animations, they will not be incl
 [MDN_Direction]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-direction
 [MDN_Fill_Mode]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-fill-mode
 [MDN_Play_State]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-play-state
+[MDN_Timeline]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+[MDN_Range]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-range
 [Create_Issue]: https://github.com/Wombosvideo/tw-animate-css/issues/new
 [CSS_File]: https://raw.githubusercontent.com/Wombosvideo/tw-animate-css/refs/heads/main/src/tw-animate.css

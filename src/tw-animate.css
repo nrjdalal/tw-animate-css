@@ -333,6 +333,93 @@
   animation-play-state: --value("initial", [*]);
 }
 
+/* Scroll-driven animations: opt-in, they only emit when used */
+
+@utility timeline-scroll {
+  animation-timeline: scroll();
+}
+@utility timeline-scroll-x {
+  animation-timeline: scroll(x);
+}
+@utility timeline-scroll-y {
+  animation-timeline: scroll(y);
+}
+@utility timeline-scroll-block {
+  animation-timeline: scroll(block);
+}
+@utility timeline-scroll-inline {
+  animation-timeline: scroll(inline);
+}
+@utility timeline-view {
+  animation-timeline: view();
+}
+@utility timeline-view-x {
+  animation-timeline: view(x);
+}
+@utility timeline-view-y {
+  animation-timeline: view(y);
+}
+@utility timeline-view-block {
+  animation-timeline: view(block);
+}
+@utility timeline-view-inline {
+  animation-timeline: view(inline);
+}
+@utility timeline-none {
+  animation-timeline: none;
+}
+@utility timeline-auto {
+  animation-timeline: auto;
+}
+@utility timeline-* {
+  animation-timeline: --value([*]);
+}
+@utility range-cover {
+  animation-range: cover;
+}
+@utility range-contain {
+  animation-range: contain;
+}
+@utility range-entry {
+  animation-range: entry;
+}
+@utility range-exit {
+  animation-range: exit;
+}
+@utility range-entry-crossing {
+  animation-range: entry-crossing;
+}
+@utility range-exit-crossing {
+  animation-range: exit-crossing;
+}
+@utility range-* {
+  animation-range: --value([*]);
+}
+@utility range-start-* {
+  animation-range-start: --value(
+    "normal",
+    "cover",
+    "contain",
+    "entry",
+    "exit",
+    "entry-crossing",
+    "exit-crossing",
+    [*]
+  );
+}
+@utility range-end-* {
+  animation-range-end: --value(
+    "normal",
+    "cover",
+    "contain",
+    "entry",
+    "exit",
+    "entry-crossing",
+    "exit-crossing",
+    [*]
+  );
+}
+
 @utility blur-in {
   --tw-enter-blur: 20px;
 }
