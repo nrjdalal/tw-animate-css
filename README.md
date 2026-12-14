@@ -164,7 +164,7 @@ To customize the animation parameters, use the following classes:
 | [`animate-collapsible-up`][Docs_Collapsible]   | Collapsible up animation. Requires `--radix-collapsible-content-height` or one of the [other collapsible content height variables][Docs_Collapsible_Content_Height] to be set to the content's height.   |
 | [`animate-caret-blink`][Docs_Caret]            | Blinking animation for caret/cursor.                                                                                                                                                                     |
 
-By the way, if you don't use some of the above animations, they will not be included in the final CSS file. This is because Tailwind CSS kind of does tree-shaking for you. So, if you don't use `animate-accordion-down`, it won't be included in the final CSS file.
+By the way, if you don't use some of the above animations, they will not be included in the final CSS file. This is because Tailwind CSS kind of does tree-shaking for you. So, if you don't use `animate-accordion-down`, it won't be included in the final CSS file. The same goes for the `@property` rules behind the enter, exit and animation parameter classes: each group is only included when a class that sets one of its variables is used, so a page that imports tw-animate-css but uses none of its classes gets no extra CSS (measured on Tailwind CSS v4.0.17 to v4.3.5).
 
 ## Examples
 
