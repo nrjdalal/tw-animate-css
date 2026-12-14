@@ -13,6 +13,8 @@ Parameter classes are used to modify the behavior of the animation classes. They
 | [`running`][Docs_Running]         | Sets [`animation-play-state`][MDN_Play_State] to `running`.                                                                                              |
 | [`paused`][Docs_Paused]           | Sets [`animation-play-state`][MDN_Play_State] to `paused`.                                                                                               |
 | [`play-state-*`][Docs_Play_State] | Sets [`animation-play-state`][MDN_Play_State]. Possible values: `initial` or any other `[<value>]`.                                                      |
+| [`timeline-*`][Docs_Scroll]       | Sets [`animation-timeline`][MDN_Timeline], to run the animation on scroll. Chromium and Safari 26+, see [support][Docs_Support].                         |
+| [`range-*`][Docs_Scroll]          | Sets [`animation-range`][MDN_Range], the part of the scroll that plays it. `range-start-*` and `range-end-*` set one edge.                               |
 
 <!-- Links -->
 
@@ -28,6 +30,8 @@ Parameter classes are used to modify the behavior of the animation classes. They
 [Docs_Running]: ./animation-play-state.md#running
 [Docs_Paused]: ./animation-play-state.md#paused
 [Docs_Play_State]: ./animation-play-state.md#play-state-
+[Docs_Scroll]: ./scroll-driven.md
+[Docs_Support]: ./scroll-driven.md#browser-support
 [MDN_Duration]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-duration
 [MDN_Ease]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timing-function
 [MDN_Delay]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-delay
@@ -35,3 +39,5 @@ Parameter classes are used to modify the behavior of the animation classes. They
 [MDN_Direction]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-direction
 [MDN_Fill_Mode]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-fill-mode
 [MDN_Play_State]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-play-state
+[MDN_Timeline]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+[MDN_Range]: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-range
