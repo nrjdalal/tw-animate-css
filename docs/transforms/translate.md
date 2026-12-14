@@ -6,13 +6,29 @@ Translate transforms can be used to slide elements in and out from different dir
 > You also need to apply [`animate-in`][Animate_in] or [`animate-out`][Animate_out] classes respectively.
 
 > [!NOTE]
-> A whole number is spacing steps, so `slide-in-from-top-8` slides by `2rem` with the default spacing. A multiple of 5 from `0` to `100` is the exception: it is a percentage of the element, so `slide-in-from-top-50` slides by `50%`. A fraction such as `1/2`, and `full`, are percentages too. A custom property works bare, such as `slide-in-from-top-(--my-offset)`, or with a type hint, such as `slide-in-from-top-(length:--my-offset)`.
+> A whole number is spacing steps, as in Tailwind CSS's `translate-*`, so `slide-in-from-top-8` slides by `2rem` and `slide-in-from-top-10` by `2.5rem` with the default spacing. A percentage of the element comes from a fraction such as `1/2` or `1/10`, from `full`, or from a value such as `[10%]`. A custom property works bare, such as `slide-in-from-top-(--my-offset)`, or with a type hint, such as `slide-in-from-top-(length:--my-offset)`.
 
 > [!NOTE]
 > A `-` in front of a class with a value negates it, for every side: `-slide-in-from-top-4` sets `--tw-enter-translate-y: calc(4 * var(--spacing))`, `-slide-out-to-left-1/2` sets `--tw-exit-translate-x: calc(1 / 2 * 100%)`, and `-slide-in-from-bottom-[2rem]` sets `--tw-enter-translate-y: calc(2rem * -1)`. A negated class gives the same value as the opposite side, so `-slide-in-from-top-4` matches `slide-in-from-bottom-4`, and a negated `start` or `end` class flips both reading directions. The bare `slide-in-from-top` and the other bare slide classes have no negative form.
 
 > [!WARNING]
 > In older browsers (Safari before 16.4, Firefox before 128), a slide class with a value that is not a length, such as the v3 shorthand `slide-in-from-top-[--x]` or `[45deg]`, can drop a zoom or spin on the same element. The typed form `slide-in-from-top-(length:--x)` works everywhere.
+
+## Migrating bare multiples of 5
+
+Earlier versions read a bare multiple of 5 from `5` to `100` as a percentage, so `slide-in-from-top-10` slid by `10%`. It now slides by 10 spacing steps. To keep the old distance, write the percentage, such as `slide-in-from-top-[10%]`, or the fraction, such as `slide-in-from-top-1/10`. Other numbers, `-0`, fractions, `full`, custom properties and `[<value>]` are unchanged.
+
+This command rewrites every such class in the files git tracks, keeping the `-` and any variant: `data-open:slide-in-from-left-50` becomes `data-open:slide-in-from-left-[50%]`. It needs only git and Node.js. Run it at the root of your project, then review `git diff`.
+
+```sh
+git ls-files -z | xargs -0 node -e 'const fs=require("fs");for(const f of process.argv.slice(1)){let s;try{s=fs.readFileSync(f,"utf8")}catch{continue}const t=s.replace(/(?<![\w-])(-?slide-(?:in-from|out-to)-(?:top|bottom|left|right|start|end))-(100|[1-9][05]|5)(?![\w./%-])/g,"$1-[$2%]");if(t!==s&&!s.includes("\0"))fs.writeFileSync(f,t)}'
+```
+
+With an AI coding agent, paste this prompt:
+
+```text
+Rewrite every tw-animate-css slide class whose bare value is a multiple of 5 from 5 to 100 (such as slide-in-from-top-10, -slide-out-to-start-25 or data-open:slide-in-from-left-50) to the same number as a bracketed percentage (slide-in-from-top-[10%]), keeping any leading - and variant prefix. Leave -0, other numbers, fractions such as 1/2, full, (--x) and [...] values unchanged.
+```
 
 ## `slide-in-from-top-*`
 
