@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 import { dirname, join, relative } from "node:path";
 
 const dir = process.env.TAILWIND_DIR;
-if (!dir) throw new Error("TAILWIND_DIR is not set: run the tests with `pnpm test`");
+if (!dir) throw new Error("TAILWIND_DIR is not set: run the tests with `bun run test`");
 
 const require = createRequire(join(dir, "package.json"));
 const node = require("@tailwindcss/node");
@@ -113,7 +113,7 @@ const snapshots = join(root, "tests", "snapshots");
 const minorNumber = (name: string) => Number(name.split(".")[1]);
 
 /**
- * Compares text with `tests/snapshots/<minor>/<name>`, or writes it there under `pnpm test --update-snapshots`.
+ * Compares text with `tests/snapshots/<minor>/<name>`, or writes it there under `bun run test --update-snapshots`.
  * A minor with no snapshot yet is compared with the newest older minor's, so a new minor joins on its own.
  */
 export function matchSnapshot(name: string, actual: string) {
@@ -130,10 +130,10 @@ export function matchSnapshot(name: string, actual: string) {
         .map((dir) => join(snapshots, dir, name))
     : [];
   const source = [file, ...older].find((path) => existsSync(path));
-  assert.ok(source, `No snapshot ${relative(root, file)}: run \`pnpm test --update-snapshots\``);
+  assert.ok(source, `No snapshot ${relative(root, file)}: run \`bun run test --update-snapshots\``);
   const expected = readFileSync(source, "utf8");
   if (expected === actual) return;
-  const message = `${relative(root, source)} differs; run \`pnpm test --update-snapshots\` if the change is intended`;
+  const message = `${relative(root, source)} differs; run \`bun run test --update-snapshots\` if the change is intended`;
   // The first changed line with 3 lines around it, so a failure reads short
   const want = expected.split("\n");
   const got = actual.split("\n");

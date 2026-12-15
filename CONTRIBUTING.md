@@ -51,16 +51,16 @@ In general:
 - Use appropriate whitespace for readability
 
 > [!TIP]
-> You can run `pnpm format` to format your code with oxfmt during development. Before each commit, Lefthook formats the staged files, lints staged TypeScript with oxlint and type-checks it with `pnpm check-types`. CI runs `pnpm format:check`, `pnpm lint` and `pnpm check-types` on every pull request.
+> You can run `bun run format` to format your code with oxfmt during development. Before each commit, Lefthook formats the staged files, lints staged TypeScript with oxlint and type-checks it with `bun run check-types`. CI runs `bun run format:check`, `bun run lint` and `bun run check-types` on every pull request.
 
 ## Testing
 
 The tests run on the newest patch of every Tailwind CSS 4 minor, which they read from npm at the start of each run, so a new minor joins on its own. Each version is installed into `.cache/tailwind`, apart from the project's own dependencies.
 
 ```sh
-pnpm build        # the tests read the built files in dist/
-pnpm test         # every version
-pnpm test 4.2     # one minor, or one exact version such as 4.2.4
+bun run build     # the tests read the built files in dist/
+bun run test      # every version
+bun run test 4.2  # one minor, or one exact version such as 4.2.4
 ```
 
 There are three test files, each run with `node:test`:
@@ -86,7 +86,7 @@ Then write its snapshots, as below. The first run downloads the repo's tarball a
 Snapshots live in `tests/snapshots/<minor>/`, as plain CSS and text with one rule or one class per line, so their diff shows which output moved. When a change to the output is intended, write them again and commit the result with the change:
 
 ```sh
-pnpm test --update-snapshots
+bun run test --update-snapshots
 ```
 
 A minor without its own snapshots yet is compared with the newest older minor's.
