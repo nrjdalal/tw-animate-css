@@ -51,7 +51,7 @@ In general:
 - Use appropriate whitespace for readability
 
 > [!TIP]
-> You can run `pnpm format` to format your code during development. The code will also be formatted before committing.
+> You can run `pnpm format` to format your code with oxfmt during development. Before each commit, Lefthook formats the staged files, lints staged TypeScript with oxlint and type-checks it with `pnpm check-types`. CI runs `pnpm format:check`, `pnpm lint` and `pnpm check-types` on every pull request.
 
 ## Testing
 
