@@ -54,7 +54,6 @@
     "build": "node ./scripts/minify.ts ./src/tw-animate.css ./dist/tw-animate.css && node ./scripts/transform.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css && node ./scripts/check-dist.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "prepare": "simple-git-hooks",
     "test": "node ./tests/matrix.ts"
   },
   "devDependencies": {
@@ -62,18 +61,10 @@
     "@commitlint/config-conventional": "^21.3.0",
     "@tailwindcss/node": "^4.3.5",
     "@types/node": "^26.6.12",
+    "lefthook": "^2.3.3",
     "lightningcss": "^1.33.0",
-    "lint-staged": "^17.7.0",
     "oxfmt": "^0.83.0",
-    "simple-git-hooks": "^2.14.0",
     "tailwindcss": "^4.3.5"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "pnpx lint-staged",
-    "commit-msg": "pnpx commitlint --edit $1"
-  },
-  "lint-staged": {
-    "*": "oxfmt --no-error-on-unmatched-pattern"
   },
   "commitlint": {
     "extends": [
