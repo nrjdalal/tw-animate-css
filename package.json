@@ -51,7 +51,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "node ./minify.ts ./src/tw-animate.css ./dist/tw-animate.css && node ./transform.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css && node ./check-dist.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css",
+    "build": "node ./scripts/minify.ts ./src/tw-animate.css ./dist/tw-animate.css && node ./scripts/transform.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css && node ./scripts/check-dist.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css",
     "format": "prettier --write --ignore-unknown .",
     "prepare": "simple-git-hooks",
     "test": "node ./tests/matrix.ts"

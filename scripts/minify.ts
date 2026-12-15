@@ -11,7 +11,7 @@ import { transform } from "lightningcss";
 
 const [input, output] = process.argv.slice(2).map((arg) => resolve(arg));
 if (!input || !output) {
-  console.error("Usage: node minify.ts <input-file> <output-file>");
+  console.error("Usage: node scripts/minify.ts <input-file> <output-file>");
   process.exit(1);
 }
 
