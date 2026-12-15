@@ -54,6 +54,7 @@
     "build": "node ./scripts/minify.ts ./src/tw-animate.css ./dist/tw-animate.css && node ./scripts/transform.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css && node ./scripts/check-dist.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
+    "lint": "oxlint",
     "test": "node ./tests/matrix.ts"
   },
   "devDependencies": {
@@ -64,6 +65,7 @@
     "lefthook": "^2.3.3",
     "lightningcss": "^1.33.0",
     "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "tailwindcss": "^4.3.5"
   },
   "commitlint": {
