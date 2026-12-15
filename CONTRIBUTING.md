@@ -51,7 +51,7 @@ In general:
 - Use appropriate whitespace for readability
 
 > [!TIP]
-> You can run `bun run format` to format your code with oxfmt during development. Before each commit, Lefthook formats the staged files, lints staged TypeScript with oxlint and type-checks it with `bun run check-types`. CI runs `bun run format:check`, `bun run lint` and `bun run check-types` on every pull request.
+> You can run `bun fmt` to format your code during development; it reads `.oxfmtrc.jsonc`. Before each commit, Lefthook formats the staged files, lints staged TypeScript with oxlint and type-checks it with `bun run check-types`. CI runs `bun run format:check`, `bun run lint` and `bun run check-types` on every pull request.
 
 ## Testing
 
