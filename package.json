@@ -17,10 +17,10 @@
     "shadcn",
     "slide",
     "spin",
-    "tailwind-animate",
     "tailwind",
-    "tailwindcss-animate",
+    "tailwind-animate",
     "tailwindcss",
+    "tailwindcss-animate",
     "transform",
     "transition",
     "translate",
@@ -28,14 +28,18 @@
   ],
   "homepage": "https://github.com/Wombosvideo/tw-animate-css#readme",
   "bugs": "https://github.com/Wombosvideo/tw-animate-css/issues",
-  "repository": "Wombosvideo/tw-animate-css",
-  "funding": "https://github.com/sponsors/Wombosvideo",
   "license": "MIT",
   "author": {
     "name": "Luca Bosin",
     "url": "https://github.com/Wombosvideo"
   },
+  "repository": "Wombosvideo/tw-animate-css",
+  "funding": "https://github.com/sponsors/Wombosvideo",
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "main": "./dist/tw-animate.css",
   "exports": {
     ".": {
       "style": "./dist/tw-animate.css",
@@ -46,28 +50,12 @@
       "default": "./dist/tw-animate-prefix.css"
     }
   },
-  "main": "./dist/tw-animate.css",
-  "files": [
-    "dist"
-  ],
   "scripts": {
     "build": "node ./scripts/minify.ts ./src/tw-animate.css ./dist/tw-animate.css && node ./scripts/transform.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css && node ./scripts/check-dist.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css",
-    "format": "prettier --write --ignore-unknown .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "prepare": "simple-git-hooks",
     "test": "node ./tests/matrix.ts"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "pnpx lint-staged",
-    "commit-msg": "pnpx commitlint --edit $1"
-  },
-  "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
-    ]
-  },
-  "lint-staged": {
-    "*": "prettier --write --ignore-unknown",
-    "package.json": "sort-package-json"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
@@ -76,11 +64,21 @@
     "@types/node": "^26.6.12",
     "lightningcss": "^1.33.0",
     "lint-staged": "^17.7.0",
-    "prettier": "^3.10.2",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "oxfmt": "^0.83.0",
     "simple-git-hooks": "^2.14.0",
-    "sort-package-json": "^4.1.0",
     "tailwindcss": "^4.3.5"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpx lint-staged",
+    "commit-msg": "pnpx commitlint --edit $1"
+  },
+  "lint-staged": {
+    "*": "oxfmt --no-error-on-unmatched-pattern"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
   },
   "packageManager": "pnpm@12.29.0"
 }
