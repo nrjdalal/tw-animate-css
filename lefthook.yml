@@ -5,7 +5,7 @@ pre-commit:
       stage_fixed: true
     - name: lint
       glob: "*.ts"
-      run: pnpm exec oxlint {staged_files}
+      run: pnpm exec oxlint --deny-warnings {staged_files}
     - name: check-types
       glob: "*.ts"
       run: pnpm check-types

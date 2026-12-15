@@ -55,7 +55,7 @@
     "check-types": "tsc",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "test": "node ./tests/matrix.ts"
   },
   "devDependencies": {
