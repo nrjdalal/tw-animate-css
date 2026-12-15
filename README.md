@@ -5,7 +5,7 @@
 [![npm version](https://img.shields.io/npm/v/tw-animate-css?color=red&logo=npm)](https://www.npmjs.com/package/tw-animate-css)
 [![npm downloads](https://img.shields.io/npm/dt/tw-animate-css?color=red&logo=npm)](https://www.npmjs.com/package/tw-animate-css)
 [![GitHub stars](https://img.shields.io/github/stars/Wombosvideo/tw-animate-css?color=blue)](https://github.com/Wombosvideo/tw-animate-css)
-[![MIT license](https://img.shields.io/github/license/Wombosvideo/tw-animate-css)]()
+[![MIT license](https://img.shields.io/github/license/Wombosvideo/tw-animate-css)](LICENSE)
 
 <img src="docs/assets/hero.svg" alt="animate-in fade-in with zoom-in, spin-in, slide-in-from-top and blur-in: four boxes animate in at once" width="600" />
 
