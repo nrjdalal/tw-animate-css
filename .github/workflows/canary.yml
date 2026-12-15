@@ -1,4 +1,4 @@
-name: Publish canary to npm with pnpm
+name: Publish canary to npm with Bun
 
 on:
   push:
@@ -23,8 +23,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -33,10 +35,10 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Build package
-        run: pnpm build
+        run: bun run build
 
       - name: Update npm for trusted publishing
         run: npm install --global npm@latest
@@ -44,20 +46,20 @@ jobs:
       - name: Publish canary to npm
         run: |
           # --- Check if package exists in npm registry ---
-          package_name=$(pnpx json -f package.json -a name)
+          package_name=$(bunx json -f package.json -a name)
           npm view "$package_name" 2>/dev/null || {
             echo "$package_name does not exist in the npm registry. Skipping publish."
             exit 0
           }
           # --- Determine and release the next canary version ---
-          current_latest=$(pnpx json -f package.json -a version)
+          current_latest=$(bunx json -f package.json -a version)
           IFS='.' read -r major minor patch <<<"$current_latest"
           upcoming_patch="$major.$minor.$((patch + 1))"
           published=
           for attempt in 1 2 3 4 5; do
             last=$(npm view "$package_name" versions --json 2>/dev/null | tr -d ' ",[]' | grep "^$upcoming_patch-canary\." | sed 's/.*\.//' | sort -n | tail -1 || true)
             release_version="$upcoming_patch-canary.$(( ${last:--1} + 1 ))"
-            pnpx json -I -f package.json -e "this.version=\"$release_version\""
+            bunx json -I -f package.json -e "this.version=\"$release_version\""
             if npm publish --provenance --access public --tag canary 2>publish.err; then published=1; fi
             cat publish.err >&2
             [ -z "$published" ] || break
