@@ -52,6 +52,7 @@
   },
   "scripts": {
     "build": "node ./scripts/minify.ts ./src/tw-animate.css ./dist/tw-animate.css && node ./scripts/transform.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css && node ./scripts/check-dist.ts ./dist/tw-animate.css ./dist/tw-animate-prefix.css",
+    "check-types": "tsc",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "oxlint",
@@ -66,7 +67,8 @@
     "lightningcss": "^1.33.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   },
   "commitlint": {
     "extends": [

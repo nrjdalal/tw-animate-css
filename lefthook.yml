@@ -6,6 +6,9 @@ pre-commit:
     - name: lint
       glob: "*.ts"
       run: pnpm exec oxlint {staged_files}
+    - name: check-types
+      glob: "*.ts"
+      run: pnpm check-types
 
 commit-msg:
   jobs:
