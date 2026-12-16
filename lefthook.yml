@@ -1,0 +1,16 @@
+pre-commit:
+  jobs:
+    - name: format
+      run: bun fmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: "*.ts"
+      run: bunx oxlint --deny-warnings {staged_files}
+    - name: check-types
+      glob: "*.ts"
+      run: bun run check-types
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: bunx commitlint --edit {1}

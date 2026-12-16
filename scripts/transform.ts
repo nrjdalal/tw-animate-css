@@ -11,7 +11,7 @@ function main() {
   const args = process.argv.slice(2);
 
   if (args.length !== 2) {
-    console.error("Usage: node transform.ts <input-file> <output-file>");
+    console.error("Usage: node scripts/transform.ts <input-file> <output-file>");
     process.exit(1);
   }
 

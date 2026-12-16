@@ -14,6 +14,36 @@ permissions:
   contents: read
 
 jobs:
+  check:
+    name: Format, lint and types
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check format
+        run: bun run format:check
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Check types
+        run: bun run check-types
+
   versions:
     name: Read Tailwind CSS versions
     runs-on: ubuntu-latest
@@ -46,20 +76,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
           node-version: 26
-          cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Build package
-        run: pnpm build
+        run: bun run build
 
       - name: Cache Tailwind CSS ${{ matrix.tailwind }}
         uses: actions/cache@v6
@@ -74,4 +105,4 @@ jobs:
           key: fixtures-${{ hashFiles('tests/fixtures.jsonc') }}
 
       - name: Test
-        run: pnpm test ${{ matrix.tailwind }}
+        run: bun run test ${{ matrix.tailwind }}
