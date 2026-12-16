@@ -879,3 +879,73 @@
     --tw-exit-translate-x: --value(--translate-*, --length-translate-*, [*]);
   }
 }
+
+/* Resets: each sets its variables back to their initial value, so the effect is gone as if its class were never set */
+@utility fade-in-none {
+  --tw-enter-opacity: initial;
+}
+@utility fade-out-none {
+  --tw-exit-opacity: initial;
+}
+@utility fade-none {
+  --tw-enter-opacity: initial;
+  --tw-exit-opacity: initial;
+}
+
+@utility zoom-in-none {
+  --tw-enter-scale: initial;
+}
+@utility zoom-out-none {
+  --tw-exit-scale: initial;
+}
+@utility zoom-none {
+  --tw-enter-scale: initial;
+  --tw-exit-scale: initial;
+}
+
+@utility spin-in-none {
+  --tw-enter-rotate: initial;
+}
+@utility spin-out-none {
+  --tw-exit-rotate: initial;
+}
+@utility spin-none {
+  --tw-enter-rotate: initial;
+  --tw-exit-rotate: initial;
+}
+
+@utility blur-in-none {
+  --tw-enter-blur: initial;
+}
+@utility blur-out-none {
+  --tw-exit-blur: initial;
+}
+
+/* The :dir() rules match slide-*-start and slide-*-end's specificity, so a later reset wins over them too */
+@utility slide-in-none {
+  --tw-enter-translate-x: initial;
+  --tw-enter-translate-y: initial;
+  &:dir(ltr),
+  &:dir(rtl) {
+    --tw-enter-translate-x: initial;
+  }
+}
+@utility slide-out-none {
+  --tw-exit-translate-x: initial;
+  --tw-exit-translate-y: initial;
+  &:dir(ltr),
+  &:dir(rtl) {
+    --tw-exit-translate-x: initial;
+  }
+}
+@utility slide-none {
+  --tw-enter-translate-x: initial;
+  --tw-enter-translate-y: initial;
+  --tw-exit-translate-x: initial;
+  --tw-exit-translate-y: initial;
+  &:dir(ltr),
+  &:dir(rtl) {
+    --tw-enter-translate-x: initial;
+    --tw-exit-translate-x: initial;
+  }
+}
